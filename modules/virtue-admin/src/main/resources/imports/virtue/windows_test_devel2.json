@@ -1,0 +1,10 @@
+{
+	"name": "Windows Test/Development 2",
+	"version": "1.0",
+	"enabled": true,
+	"awsTemplateName": "default-template",
+	"color": "#7FBC41",
+	"vmTemplateIds": [
+		"IMPORT_windows_all"
+	]
+}

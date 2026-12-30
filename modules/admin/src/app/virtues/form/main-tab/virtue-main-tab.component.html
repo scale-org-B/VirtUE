@@ -1,0 +1,62 @@
+<!--
+Copyright (C) 2019 Next Century Corporation
+
+This file may be redistributed and/or modified under either the GPL
+2.0 or 3-Clause BSD license. In addition, the U.S. Government is
+granted government purpose rights. For details, see the COPYRIGHT.TXT
+file at the root of this project.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+02110-1301, USA.
+
+SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+-->
+<div class="mui-container-fluid">
+  <div class="mui-row">
+    <div class="mui-col-md-10">
+      <div class="form-item">
+        <div>
+          <br/>
+          <mat-form-field>
+            <input type="text" [disabled]="inViewMode()" [(ngModel)]="item.name" aria-label="Virtue Name" placeholder="Virtue Name" matInput />
+            <span *ngIf="!inCreateMode() && !inDuplicateMode()" style="clear: both;color: #aaa; font-size:10px;margin-top:5px;">ID: {{ item.getID() }}</span>
+          </mat-form-field>
+        </div>
+        <div class="form-item margin-top-15">
+          <div class="form-item margin-top-15">
+            <label>Status:  &nbsp;&nbsp;&nbsp;&nbsp;</label>
+            <span *ngIf="!inViewMode()">
+              {{ item.enabled ? 'Enabled' : 'Disabled' }}
+            </span>
+            <mat-slide-toggle *ngIf="inViewMode()" [checked]="item.enabled" (change)="statusChange()" [color]="'primary'">
+              {{ item.enabled ? 'Enabled' : 'Disabled' }}
+            </mat-slide-toggle>
+          </div>
+        </div>
+        <div class="mui-row form-item margin-top-15">
+          <div class="mui-col-md-4">
+            <label>Version: &nbsp;&nbsp;{{newVersion}} </label>
+          </div>
+        </div>
+        <div class="mui-row titlebar">
+          <div class="mui-col-md-12">
+            <h3 class="titlebar-title">Virtual Machines</h3>
+            <button class="titlebar-button" [disabled]="inViewMode()" (click)="activateModal()">Add VM</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mui-row">
+    <app-table #childrenTable></app-table>
+  </div>
+
+</div>

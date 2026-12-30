@@ -1,0 +1,58 @@
+<!--
+Copyright (C) 2019 Next Century Corporation
+
+This file may be redistributed and/or modified under either the GPL
+2.0 or 3-Clause BSD license. In addition, the U.S. Government is
+granted government purpose rights. For details, see the COPYRIGHT.TXT
+file at the root of this project.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+02110-1301, USA.
+
+SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+-->
+<header id="banner">
+  <mat-toolbar color="primary">
+    <span class="navbar-brand">Savior VirtUE</span>
+    <ng-container *ngIf=authService.isAuthenticated()>
+      <ul class="nav navbar-nav">
+        <li *ngFor="let option of getNavOptions()" class="nav-item" routerLinkActive="active">
+
+          <a *ngIf="option.dropdownOptions === undefined" class="nav-link" routerLink="{{ option.link }}" title="{{ option.label }}">{{ option.label }}</a>
+
+          <ng-container *ngIf="option.dropdownOptions !== undefined">
+            <button #button mat-button [matMenuTriggerFor]="levelOne" #levelOneTrigger="matMenuTrigger" title="{{ option.label }}"
+                (mouseenter)="levelOneTrigger.openMenu()" (mouseleave)="buttonLeave(levelOneTrigger, button)" style="z-index:1050">
+              <span>{{option.label}}
+              </span>
+            </button>
+
+            <mat-menu #levelOne="matMenu" direction="down" yPosition="below" [overlapTrigger]="false">
+              <span (mouseenter)="menuenter()" (mouseleave)="menuLeave(levelOneTrigger, button)">
+              <ng-container *ngFor="let page of option.dropdownOptions">
+                <li class="p-0" routerLink="{{ page.link }}" title="{{ page.label }}" mat-menu-item>
+                  <a class="nav-link">
+                    {{page.label}}
+                  </a>
+                </li>
+              </ng-container>
+              </span>
+            </mat-menu>
+          </ng-container>
+        </li>
+      </ul>
+      <ul class="nav navbar-nav" ng-style="{margin-left: auto; margin-right: 0;float: right;}">
+        <li class="nav-item" routerLinkActive="active" ng-style="{margin-left: auto; margin-right: 0;float: right;}">
+          <a class="nav-link" (click)=authService.logout() ng-style="{margin-left: auto; margin-right:0; float: right;}">Log out</a>
+        </li>
+    </ul>
+    </ng-container>
+  </mat-toolbar>
+</header>

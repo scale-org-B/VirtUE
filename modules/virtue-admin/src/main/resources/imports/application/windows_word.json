@@ -1,0 +1,7 @@
+{
+    "name": "Microsoft Word 2013",
+    "version": "1.0",
+    "os": "WINDOWS",
+    "launchCommand": "C:\\Program Files\\Microsoft Office\\Office16\\WINWORD.EXE",
+    "iconKey": "ms-word"
+  }

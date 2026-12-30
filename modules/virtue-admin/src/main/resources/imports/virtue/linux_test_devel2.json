@@ -1,0 +1,10 @@
+{
+	"name": "Linux Test/Development 2",
+	"version": "1.0",
+	"enabled": true,
+	"awsTemplateName": "default-template",
+	"color": "#225EA8",
+	"vmTemplateIds": [
+		"IMPORT_linux_all"
+	]
+}

@@ -1,0 +1,12 @@
+{
+    "name": "Router Admin VM",
+    "os": "LINUX",
+    "templatePath": "master",
+    "loginUser": "user",
+    "enabled": true,
+    "applicationIds": [
+      "IMPORT_linux_terminal",
+      "IMPORT_linux_firefox"
+    ],
+    "securityTag": "god"
+  }

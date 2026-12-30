@@ -1,0 +1,64 @@
+<!--
+Copyright (C) 2019 Next Century Corporation
+
+This file may be redistributed and/or modified under either the GPL
+2.0 or 3-Clause BSD license. In addition, the U.S. Government is
+granted government purpose rights. For details, see the COPYRIGHT.TXT
+file at the root of this project.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+02110-1301, USA.
+
+SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+-->
+
+<div class="mui-container-fluid">
+  <div class="mui-row">
+    <div class="mui-col-md-3 padding-left-80">
+      <h2>Login</h2>
+    </div>
+  </div>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <div class="mui-row">
+      <div class="mui-col-md-3 padding-left-80">
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" formControlName="username" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && loginForm.controls.username.errors }" />
+            <div *ngIf="submitted && loginForm.controls.username.errors" class="invalid-feedback">
+                <div *ngIf="loginForm.controls.username.errors.required">Username is required</div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mui-row">
+      <div class="mui-col-md-3 padding-left-80">
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" formControlName="password" class="form-control"
+                  [ngClass]="{ 'is-invalid': submitted && loginForm.controls.password.errors }" />
+            <div *ngIf="submitted && loginForm.controls.password.errors" class="invalid-feedback">
+                <div *ngIf="loginForm.controls.password.errors.required">Password is required</div>
+            </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mui-row">
+      <div class="form-group">
+        <button mat-button [disabled]="loading" class="btn btn-primary">Login</button>
+      </div>
+      <div *ngIf="message !== ''">
+        <p>{{message}}</p>
+      </div>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,12 @@
+{
+    "name": "Power User VM Windows",
+    "os": "WINDOWS",
+    "templatePath": "ami-06cd0ce8eecb66095",
+    "loginUser": "virtue-admin",
+    "enabled": true,
+    "applicationIds": [
+      "IMPORT_windows_cmd",
+      "IMPORT_windows_powershell"
+    ],
+    "securityTag": "god"
+  }

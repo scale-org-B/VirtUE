@@ -1,0 +1,153 @@
+<!--
+Copyright (C) 2019 Next Century Corporation
+
+This file may be redistributed and/or modified under either the GPL
+2.0 or 3-Clause BSD license. In addition, the U.S. Government is
+granted government purpose rights. For details, see the COPYRIGHT.TXT
+file at the root of this project.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+02110-1301, USA.
+
+SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+-->
+<br>
+<ul class="mui-tabs__bar">
+  <li class="mui--is-active"><a data-mui-toggle="tab" data-mui-controls="general">General</a></li>
+  <li><a data-mui-toggle="tab" data-mui-controls="network">Network</a></li>
+  <li><a data-mui-toggle="tab" data-mui-controls="resources">Resources</a></li>
+  <!-- <li><a data-mui-toggle="tab" data-mui-controls="sensors">Sensors</a></li> -->
+</ul>
+<div class="mui-tabs__pane mui--is-active" id="general">
+  <div class="tab-pane-content no-overflow">
+    <div class="mui-row form-item">
+      <div class="mui-col-md-11">
+        <h4>General Settings</h4>
+      </div>
+    </div>
+    <br>
+    <div class="mui-row form-item">
+      <div class="mui-col-md-4 float-left">
+        <label>Select Virtue Color:</label>
+        <div class="mui-col-md-6 float-right">
+
+          <ng-container *ngIf="inViewMode() && item !== undefined">
+            <mat-card id="virtue-color" rowHeight="1:1" [ngStyle]="{'background-color': item.color, 'border':'1px solid black'}"></mat-card>
+        </ng-container>
+
+        <ng-container *ngIf="!inViewMode() && item !== undefined">
+          <mat-card id="virtue-color" rowHeight="1:1" [ngStyle]="{'background-color': item.color, 'border':'1px solid black'}"
+          (click)="activateColorModal()"></mat-card>
+        </ng-container>
+
+        </div>
+      </div>
+    </div>
+    <br>
+    <br>
+
+    <label> Clipboard Permissions: </label>
+    <div class="mui-row form-item">
+      <app-table #allowedPasteTargetsTable></app-table>
+    </div>
+  </div>
+</div>
+<div class="mui-tabs__pane" id="network">
+  <div class="tab-pane-content no-overflow">
+    <div class="mui-row ">
+      <div class="mui-col-md-11">
+        <div class="mui-row">
+          <h4>Network Permissions: </h4>
+          <div class="mui-col-md-10">
+            <br>
+            <b>White List</b>
+          </div>
+          <div class="mui-col-md-2">
+            <br>
+            <label>Add new &nbsp;&nbsp;</label>
+            <button mat-mini-fab mat-button class="fab-button" [disabled]="inViewMode()" (click)="activateNetworkPermissionModal()" style="">
+              <mat-icon class="plus" svgIcon="plus" aria-label="Add new network permission."></mat-icon>
+            </button>
+          </div>
+        </div>
+        <app-table #networkPermsTable></app-table>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mui-tabs__pane" id="resources">
+  <div class="tab-pane-content no-overflow">
+    <h4>Resources</h4>
+    <br>
+    <div class="mui-row">
+      <div class="mui-col-md-8">
+        <div>
+          <div class="mui-row">
+            <div class="mui-col-md-10">
+              <br>
+              <h5>File System Permissions</h5>
+            </div>
+            <div class="mui-col-md-2">
+              <br>
+              <label>&nbsp;&nbsp;&nbsp;&nbsp;Add new &nbsp;&nbsp;</label>
+              <button mat-mini-fab mat-button class="fab-button" [disabled]="inViewMode()" (click)="activateFileSystemModal()" style="">
+                <mat-icon class="plus" svgIcon="plus" aria-label="Attach/remove access to a file system from this Virtue."></mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <app-table #fileSystemsPermsTable></app-table>
+
+        </div>
+        <br>
+        <br>
+
+        <div >
+          <div class="mui-row">
+            <div class="mui-col-md-10">
+              <br>
+              <h5>Printers</h5>
+            </div>
+            <div class="mui-col-md-2">
+              <br>
+              <label>&nbsp;&nbsp;&nbsp;&nbsp;Add new &nbsp;&nbsp;</label>
+              <button mat-mini-fab mat-button class="fab-button" [disabled]="inViewMode()" (click)="activatePrinterModal()" style="">
+                <mat-icon class="plus" svgIcon="plus" aria-label="Add new printer."></mat-icon>
+              </button>
+            </div>
+          </div>
+          <app-table #printerTable></app-table>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <div class="mui-tabs__pane" id="sensors">
+  <div class="tab-pane-content no-overflow">
+    <h4>Sensor Settings</h4>
+    <app-table #sensorTable></app-table>
+  </div>
+</div> -->
+
+<!-- This seems potentially useful, but I don't think it's used at the moment. -->
+<script>
+  let paneIds = ['general', 'network', 'resources', 'sensors'],
+    currPos = 0;
+
+  function activateNext() {
+    // increment id
+    currPos = (currPos + 1) % paneIds.length;
+    // activate tab
+    mui.tabs.activate(paneIds[currPos]);
+  }
+</script>

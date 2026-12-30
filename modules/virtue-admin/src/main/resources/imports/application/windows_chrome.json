@@ -1,0 +1,10 @@
+{
+    "name": "Chrome (Win)",
+    "version": "1.0",
+    "os": "WINDOWS",
+    "launchCommand": "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe",
+    "iconKey": "chrome",
+    "tags": [
+    	"BROWSER"
+    ]
+  }

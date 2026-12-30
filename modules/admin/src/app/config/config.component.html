@@ -1,0 +1,47 @@
+<!--
+Copyright (C) 2019 Next Century Corporation
+
+This file may be redistributed and/or modified under either the GPL
+2.0 or 3-Clause BSD license. In addition, the U.S. Government is
+granted government purpose rights. For details, see the COPYRIGHT.TXT
+file at the root of this project.
+
+This program is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program; if not, write to the Free Software
+Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA
+02110-1301, USA.
+
+SPDX-License-Identifier: (GPL-2.0-only OR BSD-3-Clause)
+-->
+<div id="content-container" class="config">
+  <div id="content-header">
+    <h1 class="title">Global Settings</h1>
+  </div>
+  <div id="content-main">
+    <div id="content" class="content">
+      <mat-tab-group dynamicHeight=true>
+        <!-- <mat-tab label= {{activeDirTab.tabLabel}}>
+          <app-config-active-dir-tab #activeDirTab></app-config-active-dir-tab>
+        </mat-tab> -->
+        <mat-tab label = {{printerTab.tabLabel}}>
+          <app-config-printer-tab #printerTab></app-config-printer-tab>
+        </mat-tab>
+        <mat-tab label= {{fileSysTab.tabLabel}}>
+          <app-config-file-sys-tab #fileSysTab></app-config-file-sys-tab>
+        </mat-tab>
+        <!-- <mat-tab label= {{sensorsTab.tabLabel}}>
+          <app-config-sensors-tab #sensorsTab></app-config-sensors-tab>
+        </mat-tab>
+        <mat-tab label= {{settingsHistoryTab.tabLabel}}>
+          <app-config-settings-history-tab #settingsHistoryTab></app-config-settings-history-tab>
+        </mat-tab> -->
+      </mat-tab-group>
+    </div>
+
+  </div>
+</div>
